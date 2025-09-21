@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/code
+    restart: always
+
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      # This anonymous volume is to prevent the local node_modules from overwriting the one in the container.
+      - /app/node_modules
+    environment:
+      # This helps in some environments where file system events are not properly propagated.
+      - CHOKIDAR_USEPOLLING=true
+    restart: always
